@@ -16,6 +16,7 @@
     --font-huge-number: 68px;
 
     /* Color system using modern color spaces */
+    /* Actually didnt use it :C */
     --color-primary: oklch(0.65 0.2 80);
     --color-secondary: oklch(0.5 0.2 250);
 
@@ -70,7 +71,6 @@
     }
   }
 
-  /* System preference for dark mode */
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
       --background: #12182b;
@@ -144,13 +144,11 @@
     overflow: hidden;
   }
 
-  /* Focus styles for accessibility */
   :focus-visible {
     outline: none;
     box-shadow: var(--focus-ring);
   }
 
-  /* Skip to content link for keyboard users */
   .skip-to-content {
     position: absolute;
     top: -9999px;
@@ -167,7 +165,6 @@
     left: 0;
   }
 
-  /* Main layout */
   .app-container {
     display: flex;
     flex-direction: column;
@@ -177,7 +174,6 @@
     container-name: app;
   }
 
-  /* Header styles */
   .header {
     background-color: var(--BoxBG);
     padding: var(--space-sm) 30px;
@@ -190,7 +186,6 @@
     height: 64px;
   }
 
-  /* Main content area using CSS Grid */
   .main-content {
     display: grid;
     grid-template-rows: minmax(0, 3fr) minmax(0, 2fr);
@@ -202,7 +197,6 @@
     box-sizing: border-box;
   }
 
-  /* Top section with income tracker and projects */
   .top-section {
     display: grid;
     grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
@@ -210,7 +204,6 @@
     min-height: 0; /* Important for nested grid items */
   }
 
-  /* Bottom section with connect, premium, and proposal */
   .bottom-section {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -218,7 +211,6 @@
     min-height: 0; /* Important for nested grid items */
   }
 
-  /* Responsive layout adjustments */
   @media (max-width: 1024px) {
     :root {
       --font-big-title: 48px;
@@ -387,7 +379,6 @@
     color: var(--TextMain);
   }
 
-  /* Navigation */
   .nav-links {
     display: none;
     list-style: none;
@@ -465,7 +456,6 @@
     transform: scaleX(1);
   }
 
-  /* Header right section */
   .header-right {
     display: flex;
     align-items: center;
@@ -541,7 +531,6 @@
     position: relative;
   }
 
-  /* Notification pulse animation */
   @keyframes notificationPulse {
     0% {
       box-shadow: 0 0 0 0 rgba(222, 164, 40, 0.4);
@@ -621,7 +610,6 @@
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
   }
 
-  /* Responsive card styles */
   @media (max-width: 768px) {
     .income-tracker,
     .project-card,
@@ -641,7 +629,6 @@
     }
   }
 
-  /* Income Tracker Card */
   .income-tracker {
     padding: 20px;
     height: 100%;
@@ -716,13 +703,11 @@
     margin-left: 6px;
   }
 
-  /* Dropdown container */
   .dropdown {
     position: relative;
     display: inline-block;
   }
 
-  /* Dropdown content (hidden by default) */
   .dropdown-content {
     display: none;
     position: absolute;
@@ -736,7 +721,6 @@
     overflow: hidden;
   }
 
-  /* Links inside the dropdown */
   .dropdown-content a {
     color: var(--TextMain);
     padding: 8px 12px;
@@ -746,12 +730,10 @@
     transition: background-color var(--transition-medium);
   }
 
-  /* Change color of dropdown links on hover */
   .dropdown-content a:hover {
     background-color: var(--BoxGray);
   }
 
-  /* Show the dropdown menu on hover */
   .dropdown:hover .dropdown-content {
     display: block;
     animation: fadeIn 0.2s ease-out;
@@ -777,7 +759,6 @@
     }
   }
 
-  /* Chart container */
   .chart-container {
     position: relative;
     height: 200px;
@@ -952,7 +933,6 @@
     }
   }
 
-  /* Staggered fade-in animation for dashboard elements */
   .fade-in-element {
     opacity: 0;
     animation: fadeIn 0.6s ease-out forwards;
@@ -1085,7 +1065,6 @@
     justify-content: center;
   }
 
-  /* Responsive adjustments for income tracker */
   @media (max-width: 768px) {
     .income-tracker-content {
       flex-direction: column;
@@ -1113,7 +1092,6 @@
     text-align: left;
   }
 
-  /* Section headers */
   .section-header {
     display: flex;
     justify-content: space-between;
@@ -1137,7 +1115,6 @@
     text-decoration: underline;
   }
 
-  /* Project cards */
   .project-card {
     padding: 12px;
     margin-bottom: 10px;
@@ -1289,7 +1266,6 @@
     transform: scale(1.05);
   }
 
-  /* Connect Section */
   .connect-section {
     height: 100%;
     overflow: hidden;
@@ -1393,7 +1369,6 @@
     transform: scale(1.05);
   }
 
-  /* Premium Features Card */
   .premium-card {
     padding: 20px;
     height: 75%;
@@ -1436,7 +1411,6 @@
     color: var(--TextWhite);
   }
 
-  /* Proposal Progress Card */
   .proposal-card {
     padding: 16px;
     height: 100%;
@@ -1473,7 +1447,6 @@
     background-color: var(--BoxGray);
   }
 
-  /* Hide the default date picker input but keep it accessible */
   .date-picker {
     position: absolute;
     right: 0;
@@ -1484,7 +1457,6 @@
     z-index: -1;
   }
 
-  /* Show a subtle indication when the date field is clicked */
   .proposal-date:active {
     background-color: var(--BoxGray);
   }
@@ -1510,7 +1482,6 @@
     margin-bottom: 8px;
   }
 
-  /* Using CSS Grid for the stat chart */
   .stat-chart {
     display: grid;
     grid-template-columns: repeat(20, 1fr) 2fr repeat(12, 1fr) 2fr repeat(10, 1fr);
@@ -1521,7 +1492,6 @@
     flex-grow: 1;
   }
 
-  /* Separator bars between stat groups */
   .stat-chart > .separator {
     background-color: transparent;
     border: none;
@@ -1550,7 +1520,6 @@
     opacity: 1;
   }
 
-  /* Group styling for stat bars */
   .stat-bar.proposals {
     background-color: var(--TextLightgray);
     opacity: 1;
@@ -1615,7 +1584,6 @@
     }
   }
 
-  /* Mobile menu button */
   .mobile-menu-button {
     display: flex;
     align-items: center;
@@ -1635,7 +1603,6 @@
     }
   }
 
-  /* Mobile menu */
   .mobile-menu {
     position: fixed;
     top: 0;
