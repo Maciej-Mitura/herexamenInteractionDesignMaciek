@@ -1,4 +1,3 @@
-/* Define CSS custom properties with light/dark mode support */
 @layer base, layout, components, utilities;
 
 @layer base {
@@ -29,7 +28,7 @@
     --TextLightgray: #aaafb0;
     --TextWhite: #ffffff;
     --AccentBlue: #7babd5;
-    --LogoOrange: #dea428;
+    --LogoOrange: #de4a28;
     --BlackBorder: #010a19;
     --ChartHighlight: #e8e8e8;
     --ChartTooltipBg: #222222;
@@ -83,7 +82,7 @@
       --TextWhite: #ffffff;
       --BlackBorder: #2f364f;
       --AccentBlue: #7babd5;
-      --LogoOrange: #dea428;
+      --LogoOrange: #de4a28;
       --ChartHighlight: #2a3045;
       --ChartTooltipBg: #333333;
     }
@@ -97,7 +96,7 @@
     --TextSecond: #666873;
     --TextLightgray: #aaafb0;
     --AccentBlue: #7babd5;
-    --LogoOrange: #dea428;
+    --LogoOrange: #de4a28;
     --BlackBorder: #010a19;
     --ChartHighlight: #e8e8e8;
     --ChartTooltipBg: #222222;
@@ -112,7 +111,7 @@
     --TextLightgray: #666873;
     --TextWhite: #ffffff;
     --AccentBlue: #7babd5;
-    --LogoOrange: #dea428;
+    --LogoOrange: #de4a28;
     --BlackBorder: #2f364f;
     --ChartHighlight: #2a3045;
     --ChartTooltipBg: #333333;
@@ -198,7 +197,7 @@
     gap: 20px;
     padding: 20px 30px;
     height: calc(100vh - 64px);
-    overflow: hidden;
+    overflow: auto; /* Changed from hidden to allow scrolling on smaller devices */
     width: 100%;
     box-sizing: border-box;
   }
@@ -217,6 +216,63 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 20px;
     min-height: 0; /* Important for nested grid items */
+  }
+
+  /* Responsive layout adjustments */
+  @media (max-width: 1024px) {
+    :root {
+      --font-big-title: 48px;
+      --font-medium-head-title: 28px;
+      --font-big-number: 42px;
+      --font-huge-number: 56px;
+    }
+
+    .main-content {
+      padding: 15px;
+      height: auto;
+      min-height: calc(100vh - 64px);
+      overflow-y: auto;
+    }
+
+    .top-section {
+      grid-template-columns: 1fr;
+      gap: 15px;
+    }
+
+    .bottom-section {
+      grid-template-columns: 1fr;
+      gap: 15px;
+    }
+  }
+
+  @media (max-width: 768px) {
+    :root {
+      --font-big-title: 40px;
+      --font-medium-head-title: 24px;
+      --font-second-title: 18px;
+      --font-medium-title: 20px;
+      --font-big-number: 36px;
+      --font-text-names: 18px;
+      --font-text-role: 16px;
+      --font-huge-number: 48px;
+    }
+
+    .main-content {
+      padding: 10px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    :root {
+      --font-big-title: 32px;
+      --font-medium-head-title: 22px;
+      --font-second-title: 16px;
+      --font-medium-title: 18px;
+      --font-big-number: 32px;
+      --font-text-names: 16px;
+      --font-text-role: 14px;
+      --font-huge-number: 40px;
+    }
   }
 }
 
@@ -307,15 +363,18 @@
   .logo {
     width: 32px;
     height: 32px;
-    background-color: var(--LogoOrange);
-    border-radius: 50%;
     margin-right: 8px;
     display: flex;
     align-items: center;
     justify-content: center;
-    color: var(--TextWhite);
     font-weight: 700;
     transition: transform var(--transition-medium);
+  }
+
+  .logo-svg {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
   }
 
   .logo:hover {
@@ -338,6 +397,20 @@
   @media (min-width: 768px) {
     .nav-links {
       display: flex;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .header {
+      padding: var(--space-sm) 15px;
+    }
+
+    .mobile-menu-button {
+      display: flex;
+    }
+
+    .search-input {
+      width: 180px;
     }
   }
 
@@ -412,7 +485,25 @@
     color: var(--TextMain);
     width: 240px;
     font-size: 0.875rem;
-    transition: box-shadow var(--transition-medium);
+    transition: box-shadow var(--transition-medium), width var(--transition-medium);
+  }
+
+  @media (max-width: 1024px) {
+    .search-input {
+      width: 200px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .search-input {
+      width: 140px;
+      padding: 6px 12px 6px 32px;
+      font-size: 0.8125rem;
+    }
+
+    .search-icon {
+      left: 10px;
+    }
   }
 
   .search-input:focus {
@@ -530,6 +621,26 @@
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
   }
 
+  /* Responsive card styles */
+  @media (max-width: 768px) {
+    .income-tracker,
+    .project-card,
+    .connect-card,
+    .premium-card,
+    .proposal-card {
+      border-radius: var(--radius-md);
+      margin-bottom: 10px;
+    }
+
+    .income-tracker:hover,
+    .project-card:hover,
+    .connect-card:hover,
+    .premium-card:hover,
+    .proposal-card:hover {
+      transform: none;
+    }
+  }
+
   /* Income Tracker Card */
   .income-tracker {
     padding: 20px;
@@ -539,6 +650,18 @@
     flex-direction: column;
     background-color: var(--BoxBG);
     border-radius: 12px;
+  }
+
+  @media (max-width: 768px) {
+    .income-tracker {
+      padding: 15px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .income-tracker {
+      padding: 10px;
+    }
   }
 
   .income-tracker-content {
@@ -639,6 +762,19 @@
     display: flex;
     flex-direction: column;
     height: 220px;
+  }
+
+  @media (max-width: 768px) {
+    .chart-wrapper {
+      width: 100%;
+      height: 180px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .chart-wrapper {
+      height: 150px;
+    }
   }
 
   /* Chart container */
@@ -920,7 +1056,7 @@
   }
 
   .day-label.active {
-    background-color: var(--TextMain);
+    background-color: var(--LogoOrange);
     color: var(--TextWhite);
   }
 
@@ -947,6 +1083,21 @@
     width: 20%;
     padding-right: 20px;
     justify-content: center;
+  }
+
+  /* Responsive adjustments for income tracker */
+  @media (max-width: 768px) {
+    .income-tracker-content {
+      flex-direction: column;
+      margin-top: 20px;
+    }
+
+    .income-stat-left {
+      width: 100%;
+      padding-right: 0;
+      margin-bottom: 20px;
+      align-items: center;
+    }
   }
 
   .income-percentage {
@@ -1442,6 +1593,28 @@
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
   }
 
+  @media (max-width: 768px) {
+    .theme-toggle {
+      bottom: 15px;
+      right: 15px;
+      padding: 6px 12px;
+      font-size: 0.875rem;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .theme-toggle {
+      bottom: 10px;
+      right: 10px;
+      padding: 6px 10px;
+      font-size: 0.8125rem;
+    }
+
+    #theme-text {
+      display: none; /* Hide text on very small screens, show only icon */
+    }
+  }
+
   /* Mobile menu button */
   .mobile-menu-button {
     display: flex;
@@ -1476,6 +1649,7 @@
     padding: var(--space-md);
     display: flex;
     flex-direction: column;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
   }
 
   .mobile-menu.open {
@@ -1487,6 +1661,8 @@
     justify-content: space-between;
     align-items: center;
     margin-bottom: var(--space-md);
+    padding-bottom: var(--space-sm);
+    border-bottom: 1px solid var(--BoxGray);
   }
 
   .mobile-menu-close {
@@ -1495,6 +1671,17 @@
     color: var(--TextMain);
     font-size: 1.5rem;
     cursor: pointer;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: background-color var(--transition-medium);
+  }
+
+  .mobile-menu-close:hover {
+    background-color: var(--BoxGray);
   }
 
   .mobile-nav-links {
@@ -1513,6 +1700,28 @@
     font-weight: 500;
     display: block;
     padding: var(--space-sm) 0;
+    border-radius: var(--radius-sm);
+    padding-left: var(--space-sm);
+    transition: background-color var(--transition-medium);
+  }
+
+  .mobile-nav-links a:hover,
+  .mobile-nav-links a.active {
+    background-color: var(--BoxGray);
+  }
+
+  @media (max-width: 480px) {
+    .mobile-menu {
+      padding: var(--space-sm);
+    }
+
+    .search-input {
+      width: 140px;
+    }
+
+    .icon-button {
+      margin-left: var(--space-xs);
+    }
   }
 }
 
